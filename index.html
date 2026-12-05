@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأثير طول البندول المغناطيسي على القيمة العظمى للـ EMF المستحثة | عبد الرحمن هشام</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img src="logo.webp" alt="شعار البحث: بندول مغناطيسي فوق ملف نحاسي تحت قمر ليلي" class="logo">
+  <p class="student">إعداد الطالب: عبد الرحمن هشام<br><span dir="ltr">Abdulrahman Hisham</span></p>
+  <h1>تأثير طول البندول المغناطيسي على القيمة العظمى للقوة الدافعة الكهربائية المستحثة (EMF)</h1>
+  <p class="subtitle">بحث فيزيائي: كيف يؤثر طول خيط البندول على أعلى قيمة للجهد المستحث في ملف ثابت؟</p>
+  <div class="audio-card">
+    <p class="caption">أهلاً بيك في تجربة البندول المغناطيسي. أنا هوتارو، وهشرحلك التجربة وإحنا بنعملها مع بعض. التجربة دي بتجاوب على سؤال واحد. لما نطول خيط البندول المغناطيسي، ايه اللي بيحصل لأعلى قيمة للقوة الدافعة الكهربائية المستحثة في الملف الثابت؟</p>
+    <audio controls preload="none" src="narration-1.mp3"></audio>
+  </div>
+</header>
+
+<main>
+  <!-- ======= التجربة التفاعلية: صفحتا 6 و 7 من البحث ======= -->
+  <section id="experiment" class="card">
+    <h2>التجربة التفاعلية <span class="pages">(صفحتا ٦ و٧ من البحث)</span></h2>
+    <p>بندول يحمل مغناطيسًا يتأرجح فوق ملف نحاسي ثابت. غيّر طول الخيط واضغط «شغّل التجربة»، وشاهد نبضة الجهد المستحث لحظة مرور المغناطيس فوق الملف.</p>
+
+    <div class="audio-card">
+      <p class="caption">الخطوة الأولى: بنثبت الملف النحاسي في الأسفل، وبنظبط المسافة بين المغناطيس والملف بحيث تفضل ثابتة في كل مرة. الخطوة التانية: بنسحب المغناطيس لزاوية ثابتة خمستاشر درجة باستخدام المنقلة، وبنسيبه يسقط بحرية من غير ما ندفعه. الخطوة التالتة: المغناطيس بيعدي فوق الملف بسرعته القصوى، ومستشعر الجهد بيسجل أعلى قيمة للجهد عند أول مرور. الخطوة الرابعة: بنكرر التجربة بأطوال مختلفة، من عشرين سنتيمتر لحد متر.</p>
+      <audio controls preload="none" src="narration-2.mp3"></audio>
+    </div>
+
+    <div class="controls">
+      <label for="lengthSlider">طول الخيط L: <strong id="lengthValue">0.60 م</strong></label>
+      <input type="range" id="lengthSlider" min="0.20" max="1.00" step="0.20" value="0.60">
+      <div class="ticks"><span>0.20</span><span>0.40</span><span>0.60</span><span>0.80</span><span>1.00 م</span></div>
+      <p class="fixed">زاوية الإفلات ثابتة: <span dir="ltr">θ₀ = 15°</span> &nbsp;•&nbsp; شدة المغناطيس وعدد لفات الملف ثابتان</p>
+      <button id="runBtn" class="btn">▶ شغّل التجربة</button>
+    </div>
+
+    <canvas id="pendulumCanvas" width="640" height="340" aria-label="رسم متحرك للبندول المغناطيسي فوق الملف"></canvas>
+
+    <div class="readouts">
+      <div class="readout"><span>زمن الدورة T</span><strong id="readT">—</strong><small dir="ltr">T = 2π√(L/g)</small></div>
+      <div class="readout"><span>السرعة القصوى v<sub>max</sub></span><strong id="readV">—</strong><small dir="ltr">v<sub>max</sub> = √(2gL(1−cos θ₀))</small></div>
+      <div class="readout"><span>القوة الدافعة العظمى (نسبية)</span><strong id="readE">—</strong><small>مقارنةً بالطول 0.20 م</small></div>
+    </div>
+
+    <h3>نبضة الجهد المستحث أثناء مرور المغناطيس فوق الملف</h3>
+    <canvas id="emfCanvas" width="640" height="180" aria-label="رسم بياني لنبضة الجهد المستحث"></canvas>
+    <p class="note">أعلى نقطة في النبضة هي قيمة الجهد العظمى عند أول مرور للمغناطيس فوق الملف.</p>
+
+    <h3>جدول النتائج النظرية <span class="pages">(زاوية الإفلات في الجدول θ₀ = 10° ، g = 9.81 م/ث²)</span></h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>L (م)</th><th>T (ث)</th><th>v<sub>max</sub> (م/ث)</th><th>ε<sub>max</sub> النسبية</th></tr></thead>
+      <tbody>
+        <tr><td>0.20</td><td>0.90</td><td>0.24</td><td>1.00</td></tr>
+        <tr><td>0.40</td><td>1.27</td><td>0.35</td><td>1.41</td></tr>
+        <tr><td>0.60</td><td>1.55</td><td>0.42</td><td>1.73</td></tr>
+        <tr><td>0.80</td><td>1.79</td><td>0.49</td><td>2.00</td></tr>
+        <tr><td>1.00</td><td>2.01</td><td>0.55</td><td>2.24</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>العلاقة بين الطول والقوة الدافعة العظمى</h3>
+    <div class="charts">
+      <figure><canvas id="chartL" width="300" height="220"></canvas><figcaption>ε<sub>max</sub> مقابل L — منحنى (جذر تربيعي)</figcaption></figure>
+      <figure><canvas id="chartSqrt" width="300" height="220"></canvas><figcaption>ε<sub>max</sub> مقابل √L — خط مستقيم</figcaption></figure>
+    </div>
+
+    <div class="conclusion">
+      <h3>الاستنتاج</h3>
+      <p>القوة الدافعة العظمى تتناسب طرديًا مع الجذر التربيعي للطول: <span dir="ltr"><strong>ε<sub>max</sub> ∝ √L</strong></span></p>
+      <p>كلما زاد طول الخيط قلّ تردد التأرجح، لكن المغناطيس يمر فوق الملف بسرعة أكبر، فيزداد معدل تغير التدفق المغناطيسي وتزداد القوة الدافعة العظمى. ولمضاعفة الجهد مرتين يجب إطالة الخيط <strong>أربع مرات</strong>.</p>
+    </div>
+
+    <div class="audio-card">
+      <p class="caption">كل ما زاد طول الخيط، زاد الجهد. لما رسمنا قمة الجهد مقابل الجذر التربيعي للطول، طلع خط مستقيم تماماً. يعني القوة الدافعة العظمى بتتناسب طردياً مع الجذر التربيعي للطول. ولو عايز تضاعف الجهد مرتين، لازم تطول الخيط أربع مرات. جرب بنفسك. غير طول الخيط واضغط زر التشغيل.</p>
+      <audio controls preload="none" src="narration-3.mp3"></audio>
+    </div>
+  </section>
+
+  <!-- ======= التطبيق الحياتي: صفحة 8 من البحث ======= -->
+  <section id="flashlight" class="card">
+    <h2>التطبيق الحياتي <span class="pages">(صفحة ٨ من البحث)</span></h2>
+    <p>الكشاف الذي يُشحن بالهز: مغناطيس يتحرك داخل ملف فيولّد جهدًا يشحن البطارية ويُنير المصباح — نفس قانون فاراداي من التجربة.</p>
+
+    <div class="audio-card">
+      <p class="caption">ونفس الفكرة دي هي اللي بتشغل الكشاف اللي بيشتغل بالهز. لما تهز الكشاف، المغناطيس بيتحرك جوه الملف، فيتولد جهد يشحن البطارية وينور اللمبة. كل هزة بتحول طاقة الحركة لطاقة كهربائية، وده تطبيق حياتي جميل لنفس قانون فاراداي اللي درسناه في التجربة.</p>
+      <audio controls preload="none" src="narration-4.mp3"></audio>
+    </div>
+
+    <canvas id="flashCanvas" width="640" height="240" aria-label="رسم متحرك للكشاف الذي يشحن بالهز"></canvas>
+    <div class="flash-controls">
+      <button id="shakeBtn" class="btn">⚡ هزّ الكشاف</button>
+      <div class="battery"><span>البطارية</span><div class="battery-bar"><i id="batteryFill"></i></div><strong id="batteryText">0%</strong></div>
+      <p class="note">اضغط زر الهز أو انقر على الكشاف نفسه — كل هزة تحرّك المغناطيس داخل الملف فتضيء اللمبة وتشحن البطارية.</p>
+    </div>
+  </section>
+
+  <!-- ======= المصادر ======= -->
+  <section id="sources" class="card">
+    <h2>المصادر</h2>
+    <ul class="sources">
+      <li><a href="https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums" target="_blank" rel="noopener">OpenStax — University Physics Volume 1، القسم 15.4: Pendulums (ص 764–770)</a></li>
+      <li><a href="https://openstax.org/books/college-physics-2e/pages/16-5-energy-and-the-simple-harmonic-oscillator" target="_blank" rel="noopener">OpenStax — College Physics 2e، القسم 16.5: Energy and the Simple Harmonic Oscillator (ص 691–694)</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law" target="_blank" rel="noopener">OpenStax — University Physics Volume 2، القسم 13.1: Faraday's Law (ص 546–550)</a></li>
+      <li><a href="https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf" target="_blank" rel="noopener">OpenStax — University Physics Volume 2، القسم 13.3: Motional EMF (ص 554–562)</a></li>
+      <li><a href="https://www.physics.hku.hk/~physlab/cyp206/3450-2.pdf" target="_blank" rel="noopener">HKU Physics Lab — دليل تجربة Faraday's Law of Induction (ص 1–6)</a></li>
+    </ul>
+    <p class="note">ملاحظة منهجية: التجربة المعروضة هنا نموذج نظري بقيم البحث، ولم تُجرَ عمليًا في مختبر؛ جدول النتائج والرسوم البيانية يستخدم قيم البحث النظرية.</p>
+  </section>
+</main>
+
+<footer>
+  <p>بحث: تأثير طول البندول المغناطيسي على القيمة العظمى للـ EMF المستحثة — عبد الرحمن هشام</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
